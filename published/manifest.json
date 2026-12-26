@@ -1,0 +1,146 @@
+{
+  "source": "https://zenodo.org/records/24365190/files/SI.zip?download=1",
+  "md5": "78828b10d5e47490e9d9db4ac1acd61a",
+  "files": [
+    {
+      "path": "SI_zip/2_Mercaptopyridone/MD_ORCA/correct_trajectory/average.py",
+      "sha256": "39f2932df1576f6238880d40ef97264c30f5cdf725cb833cd8a2e52f7de2878e",
+      "bytes": 1311
+    },
+    {
+      "path": "SI_zip/2_Mercaptopyridone/MD_ORCA/correct_trajectory/ref_code.py",
+      "sha256": "d5a21913cec2f2b2be0a1059c3eb18bd614bb6d5328365d109029a186bafb430",
+      "bytes": 3068
+    },
+    {
+      "path": "SI_zip/2_Mercaptopyridone/MD_reweighting/MD_MaxEntro_blas.py",
+      "sha256": "78273a5fbb75de08b52b26de0fc7c9ff3f3bb4b1ab4e7131bb0a60e9dda7af17",
+      "bytes": 7757
+    },
+    {
+      "path": "SI_zip/2_Mercaptopyridone/MD_reweighting/ensemble_density_analysis_v2.py",
+      "sha256": "33153226c62e8e04642ae52a12566acb150a0ae1fc0c0946c9198c64900b3a61",
+      "bytes": 6515
+    },
+    {
+      "path": "SI_zip/Oxalic_acid_dihydrate/ORCA_MD/correct_trajectory/average.py",
+      "sha256": "39f2932df1576f6238880d40ef97264c30f5cdf725cb833cd8a2e52f7de2878e",
+      "bytes": 1311
+    },
+    {
+      "path": "SI_zip/Oxalic_acid_dihydrate/ORCA_MD/correct_trajectory/ref_code.py",
+      "sha256": "d5a21913cec2f2b2be0a1059c3eb18bd614bb6d5328365d109029a186bafb430",
+      "bytes": 3068
+    },
+    {
+      "path": "SI_zip/programs/1_ORCA_MD/README.txt",
+      "sha256": "bc405ea2ccc88fd47300703c2baa9bdf3582ffb33beab3ba7720b501d880d9a8",
+      "bytes": 302
+    },
+    {
+      "path": "SI_zip/programs/1_ORCA_MD/list.py",
+      "sha256": "709d70eba921a013443cdb8090c9f6764b78815da2f1a4d23b3be71f1747fad1",
+      "bytes": 1136
+    },
+    {
+      "path": "SI_zip/programs/1_ORCA_MD/xyz2MDxtb2.py",
+      "sha256": "e5aee4430eeb50135ee2b7326a6e7035aa0b8fa89634de31bb7c7ae12c50c8b2",
+      "bytes": 3046
+    },
+    {
+      "path": "SI_zip/programs/2_correct_trajectory/README.txt",
+      "sha256": "5880b72c74d13aca3b400b47b92e644a590c0b955bc206ad382a2ea08c69ecfb",
+      "bytes": 803
+    },
+    {
+      "path": "SI_zip/programs/2_correct_trajectory/average.py",
+      "sha256": "39f2932df1576f6238880d40ef97264c30f5cdf725cb833cd8a2e52f7de2878e",
+      "bytes": 1311
+    },
+    {
+      "path": "SI_zip/programs/2_correct_trajectory/ref_code.py",
+      "sha256": "d5a21913cec2f2b2be0a1059c3eb18bd614bb6d5328365d109029a186bafb430",
+      "bytes": 3068
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/INPUT/prep/write_stdin_tonto_2.py",
+      "sha256": "c489b7e72b184fd82f0bd0429ceed28431a902a1b0e34026ed295cd3361719fb",
+      "bytes": 4973
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/INPUT/stdout2HKLF4.py",
+      "sha256": "c0367141967e817368d27bac0e34a810e0489038acb654e46c85c60d029b2654",
+      "bytes": 674
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/INPUT/write_stdin_tonto.py",
+      "sha256": "ac90aa1c77839403359c8c275971d4c1b1265b60626cff2d9cf6d2b1507bd90b",
+      "bytes": 5084
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/INPUT/write_stdin_tonto_2.py",
+      "sha256": "c489b7e72b184fd82f0bd0429ceed28431a902a1b0e34026ed295cd3361719fb",
+      "bytes": 4973
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/INPUT/write_stdin_tonto_HKL.py",
+      "sha256": "9773a0aad4dc13cee89f98fbaa802cda69d42f1fac421fdf26a4770dbb9c0617",
+      "bytes": 20101
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/INPUT/write_stdin_tonto_append.py",
+      "sha256": "100b86e8808d911e2d7e6a1e86520fbdec8fda659113afe3c35913a077d5798e",
+      "bytes": 4973
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/README.txt",
+      "sha256": "501a8785a10fae53be91172569c6371a3d6b90c69ffb0bbbab69eba05f615818",
+      "bytes": 657
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/prepare.py",
+      "sha256": "cc94d616c0ebbce999cad345ffc9429421b8f355992806d177e89272211cb3c0",
+      "bytes": 902
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/program_final/Flist2Fmerge.py",
+      "sha256": "afda04128428eb2878599a06ada18c2bc177d779449030e4076cd489c04af467",
+      "bytes": 1156
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/program_final/mean.py",
+      "sha256": "2c39b24cf73778e0947bf4b4fdb1ea4e50483c2c670dbbfb185732f4b7be1c7b",
+      "bytes": 1726
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/program_final/meanF2HKLF4.py",
+      "sha256": "e89064acda0d23e47ef6b3e68f5e2304387e1180ce0f90c1c8f54d78907198ef",
+      "bytes": 636
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/program_final/mean_full.py",
+      "sha256": "57d772cb814234491614d492648be1ce3ff02a657966225e0095fbe96c8531c7",
+      "bytes": 1836
+    },
+    {
+      "path": "SI_zip/programs/3_R_calculate_F_calc/program_final/stdout2Flist.py",
+      "sha256": "2b75a7d6c0be66b2e07875dee4e865d251f54d4e2e444031eb18fb12673578f7",
+      "bytes": 635
+    },
+    {
+      "path": "SI_zip/programs/4_Refinement/MD_MaxEntro_blas.py",
+      "sha256": "ffe76cb7ebabae92fc2fa194837fcdbf83453a3f329b1e13ea16cb0e5e6fc999",
+      "bytes": 7757
+    },
+    {
+      "path": "SI_zip/programs/4_Refinement/README.txt",
+      "sha256": "4076f032dc67c47b150fd36f11455b9e3a0ced32cfd20c1aa744ef491d669fd9",
+      "bytes": 563
+    },
+    {
+      "path": "SI_zip/programs/5_Analysis/ensemble_density_analysis_v3.py",
+      "sha256": "17cf35959144ab517aa9e9eaff76b10d9736a0594dd49b89691a6b6c88a95b44",
+      "bytes": 6504
+    }
+  ]
+}

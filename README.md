@@ -4,10 +4,42 @@ Michael Patzer • [Physical Chemistry Chemical Physics (2026)](https://doi.org/
 
 **Structure-factor-based reweighting of molecular dynamics ensembles for atomic displacement modelling in X-ray diffraction**
 
-This branch includes the original repository's v22 atomic density analysis,
-a synthetic example and a selective importer for the published scripts.
-The optimizer and the ORCA/Tonto helpers reside in the Zenodo archive.
-The v22 analysis takes existing frame weights as input.
+[Original scripts](published/SI_zip/programs/) · [Source checksums](published/manifest.json) · [Analysis example](#run-the-density-example)
+
+This branch includes 24 original Python files and four README files from
+Zenodo record 24365190. Directory names, whitespace, and line endings are
+preserved. The GitHub v22 density analysis remains separate from the archived
+v2 and v3 scripts.
+
+## Published workflow
+
+| Step | Original files |
+| --- | --- |
+| 1. Prepare MD inputs | [xyz2MDxtb2.py](published/SI_zip/programs/1_ORCA_MD/xyz2MDxtb2.py) and [instructions](published/SI_zip/programs/1_ORCA_MD/README.txt) |
+| 2. Align the trajectory | [average.py and ref_code.py](published/SI_zip/programs/2_correct_trajectory/) |
+| 3. Calculate structure factors | [write_stdin_tonto.py](published/SI_zip/programs/3_R_calculate_F_calc/INPUT/write_stdin_tonto.py), [stdout2Flist.py](published/SI_zip/programs/3_R_calculate_F_calc/program_final/stdout2Flist.py) and [instructions](published/SI_zip/programs/3_R_calculate_F_calc/README.txt) |
+| 4. Refine frame weights | [MD_MaxEntro_blas.py](published/SI_zip/programs/4_Refinement/MD_MaxEntro_blas.py) and [instructions](published/SI_zip/programs/4_Refinement/README.txt) |
+| 5. Analyse atomic displacements | [archived v3](published/SI_zip/programs/5_Analysis/ensemble_density_analysis_v3.py) or [GitHub v22](scripts/ensemble_density_analysis_v22.py) |
+
+The two archived optimizer files differ only in the following assignments.
+
+| Source | n_reflections | lambda_reg |
+| --- | ---: | ---: |
+| [General refinement](published/SI_zip/programs/4_Refinement/MD_MaxEntro_blas.py) | 3569 | 0.01 |
+| [2-Mercaptopyridone](published/SI_zip/2_Mercaptopyridone/MD_reweighting/MD_MaxEntro_blas.py) | 8374 | 0.00 |
+
+Use a separate working directory with exp.hkl and Flist.txt. The optimizer
+reads whitespace-separated h, k, l and intensity from each nonempty
+experimental line. Each STEP in Flist.txt must be followed by exactly
+n_reflections rows of h, k, l, real and imaginary components. Ensure all
+frames have matching HKL order. The original code compares only the first
+frame against the experimental list. Run the desired script by absolute
+path from the working directory. It writes r1_weights.dat and r1_maxent.hkl.
+Make parameter changes in a working copy to preserve the published files.
+
+For the full data, supporting shell scripts, basis sets, input templates
+and example calculations, use the [complete SI.zip](https://zenodo.org/records/24365190/files/SI.zip?download=1).
+Review site-specific settings and external software requirements before use.
 
 ## Run the density example
 
@@ -39,47 +71,27 @@ with the uniform ensemble. The regularized ratio is dimensionless and
 unreliable in the tails. Cube coordinates use bohr and densities use
 bohr⁻³. The marker at the weighted mean is a dummy H.
 
-## Recover the published refinement scripts
+## Verify provenance
 
-From the repository root, use either command with Python 3.11 or newer.
+[Zenodo record 24365190](https://doi.org/10.5281/zenodo.24365190) by Michael
+Patzer is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This attribution covers the archived material. The files under published/SI_zip
+are an unchanged selection. The manifest is generated separately.
 
-    python scripts/import_zenodo.py
+[Archive verification run](https://github.com/MichaelPatzer/Ensemble_weight/actions/runs/52017862059)
+checked the complete SI.zip against Zenodo MD5
+`78828b10d5e47490e9d9db4ac1acd61a` before extraction. To repeat the
+comparison in a fresh directory, use Python 3.11 or newer from the repository root.
 
-Or use a previously downloaded copy of the [447.7 MB SI.zip](https://zenodo.org/records/24365190/files/SI.zip?download=1).
+    python scripts/import_zenodo.py --output zenodo-check
+    diff -r published zenodo-check
 
-    python scripts/import_zenodo.py --archive /path/to/SI.zip
+Pass `--archive /path/to/SI.zip` to reuse a local copy. The importer
+preserves the original folder hierarchy and never executes archive members.
 
-The importer checks Zenodo's published MD5 for file integrity, keeps
-the directory hierarchy and writes exact bytes and a SHA-256 manifest
-under a fresh published/ directory. It only copies selected Python and
-README files. It does not execute archive members. Preserve the full
-archive separately for ORCA inputs, experimental data, coordinates and
-site-specific job scripts.
-
-| File in SI.zip | Role |
-| --- | --- |
-| xyz2MDxtb2.py | Prepare MD inputs |
-| write_stdin_tonto.py | Prepare Tonto input |
-| stdout2Flist.py | Collect structure factors |
-| MD_MaxEntro_blas.py | Optimize frame weights |
-
-The archive lists two copies of MD_MaxEntro_blas.py. One is under
-programs/4_Refinement and the other under 2_Mercaptopyridone/MD_reweighting.
-Both are listed as 7.8 kB. Only a byte comparison can establish identity.
-Check the paths and hashes in published/manifest.json and follow the
-instructions for the matching case. Keep experimental reflections and
-calculated structure factors in corresponding order. Review local paths
-and external dependencies before running archived code. The pinned
-requirements cover the v22 example only.
-
-## Provenance and test scope
-
-The published archive is credited to Michael Patzer, [Zenodo record
-24365190](https://zenodo.org/records/24365190), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-This attribution applies to the archived material. The v22 file in GitHub
-is retained separately from the earlier density scripts in SI.zip.
-
-Tests exercise v22 including Cube integration and verify the importer's
-handling of synthetic ZIP fixtures, duplicate basenames, corrupt checksums
-and unsafe paths. The actual archive import and the complete published
-refinement have yet to be verified in this branch.
+The tests check the individual SHA-256 digests, parse all archived Python
+sources and run both unmodified optimizers on synthetic two-frame inputs
+at their original reflection counts. The known complex mean gives I = 4,
+uniform weights and zero residual. The suite also checks the v22 Cube
+integrals and archive handling. These checks do not reproduce the experimental
+case studies or run ORCA and Tonto.
