@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the associated PCCP article when using this workflow."
+title: Ensemble_weight
+type: software
+authors:
+  - family-names: Patzer
+    given-names: Michael
+repository-code: "https://github.com/MichaelPatzer/Ensemble_weight"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Patzer
+      given-names: Michael
+  title: "Structure-factor-based reweighting of molecular dynamics ensembles for atomic displacement modelling in X-ray diffraction"
+  journal: Physical Chemistry Chemical Physics
+  year: 2026
+  doi: "10.1039/D6CP03492F"

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.cube
+atom_*_statistics.dat
+SI.zip
+published/
