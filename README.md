@@ -63,7 +63,9 @@ site-specific job scripts.
 | stdout2Flist.py | Collect structure factors |
 | MD_MaxEntro_blas.py | Optimize frame weights |
 
-Both case directories contain a script named MD_MaxEntro_blas.py.
+The archive lists two copies of MD_MaxEntro_blas.py. One is under
+programs/4_Refinement and the other under 2_Mercaptopyridone/MD_reweighting.
+Both are listed as 7.8 kB. Only a byte comparison can establish identity.
 Check the paths and hashes in published/manifest.json and follow the
 instructions for the matching case. Keep experimental reflections and
 calculated structure factors in corresponding order. Review local paths

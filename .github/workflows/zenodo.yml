@@ -1,0 +1,25 @@
+name: Verify PCCP source archive
+on:
+  push:
+    branches: [publication/pccp-ensemble]
+    paths:
+      - scripts/import_zenodo.py
+      - .github/workflows/zenodo.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published checksum and collect source files without executing them
+        run: python3 scripts/import_zenodo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zenodo-24365190-sources
+          path: published/
+          retention-days: 3
+          if-no-files-found: error

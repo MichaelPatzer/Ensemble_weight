@@ -26,6 +26,10 @@ EXTRA = {
     "write_stdin_tonto_HKL.py",
     "write_stdin_tonto_append.py",
     "Flist2Fmerge.py",
+    "stdout2HKLF4.py",
+    "mean.py",
+    "meanF2HKLF4.py",
+    "mean_full.py",
     "ref_code.py",
     "average.py",
     "prepare.py",
@@ -95,7 +99,7 @@ def export(archive, out):
     print(
         "Optimizer copies are byte-identical."
         if len(optimizers) == 1
-        else "Optimizer copies differ. Keep the case-specific versions separate."
+        else "Optimizer copies differ. Keep both original paths."
     )
 
 
